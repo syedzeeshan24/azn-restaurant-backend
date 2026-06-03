@@ -37,3 +37,18 @@ exports.getActivePromotions = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// @desc    Delete a promotion
+// @route   DELETE /api/promotions/:id
+// @access  Private/Admin
+exports.deletePromotion = async (req, res) => {
+  try {
+    const promotion = await Promotion.findByIdAndDelete(req.params.id);
+    if (!promotion) {
+      return res.status(404).json({ message: 'Promotion not found' });
+    }
+    res.json({ message: 'Promotion deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
